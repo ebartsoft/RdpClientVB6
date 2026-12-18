@@ -1,0 +1,515 @@
+// Win32 API type library for RdpClientVB6.
+// Only DLL function bindings live here; constants and UDTs stay in VB.
+// Build with make-tlb.ps1 (MIDL /no_cpp /pack 4).
+
+typedef unsigned short WCHAR;
+typedef char CHAR;
+typedef WCHAR OLECHAR;
+typedef [string] char *LPSTR;
+typedef [string] wchar_t *LPWSTR;
+
+[ uuid(7C3B9E5A-4F2D-4A6E-9C1B-2E8D5A7F3B91), version(1.0), helpstring("RdpClient Win32 API") ]
+library RdpWin32Api
+{
+    importlib("stdole2.tlb");
+
+    [ dllname("kernel32.dll") ]
+    module RdpKernel32
+    {
+        [entry("GetTickCount")]
+        long __stdcall GetTickCount();
+
+        [entry("GetLastError")]
+        long __stdcall GetLastError();
+
+        [entry("QueryPerformanceCounter")]
+        long __stdcall QueryPerformanceCounter([in,out] void* c);
+
+        [entry("QueryPerformanceFrequency")]
+        long __stdcall QueryPerformanceFrequency([in,out] void* f);
+
+        [entry("RtlMoveMemory")]
+        void __stdcall CopyMemory([in] long dest, [in] long src, [in] long count);
+
+        [entry("RtlZeroMemory")]
+        void __stdcall ZeroMemory([in] long dest, [in] long count);
+
+        [entry("Sleep")]
+        void __stdcall Sleep([in] long milliseconds);
+
+        [entry("GlobalAlloc")]
+        long __stdcall GlobalAlloc([in] long flags, [in] long bytes);
+
+        [entry("GlobalLock")]
+        long __stdcall GlobalLock([in] long hMem);
+
+        [entry("GlobalUnlock")]
+        long __stdcall GlobalUnlock([in] long hMem);
+
+        [entry("GlobalSize")]
+        long __stdcall GlobalSize([in] long hMem);
+
+        [entry("GlobalFree")]
+        long __stdcall GlobalFree([in] long hMem);
+
+        [entry("LocalFree")]
+        long __stdcall LocalFree([in] long hMem);
+
+        [entry("GetPrivateProfileStringW")]
+        long __stdcall GetPrivateProfileString([in,out] LPWSTR lpAppName, [in,out] LPWSTR lpKeyName, [in,out] LPWSTR lpDefault, [in,out] LPWSTR lpReturnedString, [in] long nSize, [in,out] LPWSTR lpFileName);
+
+        [entry("WritePrivateProfileStringW")]
+        long __stdcall WritePrivateProfileString([in,out] LPWSTR lpAppName, [in,out] LPWSTR lpKeyName, [in,out] LPWSTR lpString, [in,out] LPWSTR lpFileName);
+
+        [entry("GetSystemTimeAsFileTime")]
+        void __stdcall GetSystemTimeAsFileTime([in,out] void* ft);
+
+        [entry("GetDiskFreeSpaceExW")]
+        long __stdcall GetDiskFreeSpaceEx([in,out] LPWSTR lpDirectoryName, [in,out] void* lpFreeBytesAvailable, [in,out] void* lpTotalNumberOfBytes, [in,out] void* lpTotalNumberOfFreeBytes);
+
+        [entry("FindFirstFileW")]
+        long __stdcall FindFirstFileW([in,out] LPWSTR lpFileName, [in,out] void* lpFindFileData);
+
+        [entry("FindNextFileW")]
+        long __stdcall FindNextFileW([in] long hFindFile, [in,out] void* lpFindFileData);
+
+        [entry("FindClose")]
+        long __stdcall FindClose([in] long hFindFile);
+
+        [entry("GetFileAttributesW")]
+        long __stdcall GetFileAttributesW([in,out] LPWSTR lpFileName);
+
+        [entry("GetFileAttributesExW")]
+        long __stdcall GetFileAttributesExW([in,out] LPWSTR lpFileName, [in] long fInfoLevelId, [in,out] void* lpFileInformation);
+
+        [entry("CreateFileW")]
+        long __stdcall CreateFileW([in,out] LPWSTR lpFileName, [in] long dwDesiredAccess, [in] long dwShareMode, [in] long lpSecurityAttributes, [in] long dwCreationDisposition, [in] long dwFlagsAndAttributes, [in] long hTemplateFile);
+
+        [entry("CloseHandle")]
+        long __stdcall CloseHandle([in] long hObject);
+
+        [entry("ReadFile")]
+        long __stdcall ReadFile([in] long hFile, [in] long lpBuffer, [in] long nNumberOfBytesToRead, [in,out] long* lpNumberOfBytesRead, [in] long lpOverlapped);
+
+        [entry("WriteFile")]
+        long __stdcall WriteFile([in] long hFile, [in] long lpBuffer, [in] long nNumberOfBytesToWrite, [in,out] long* lpNumberOfBytesWritten, [in] long lpOverlapped);
+
+        [entry("GetFileSizeEx")]
+        long __stdcall GetFileSizeEx([in] long hFile, [in,out] void* lpFileSize);
+
+        [entry("SetFilePointer")]
+        long __stdcall SetFilePointer([in] long hFile, [in] long lDistanceToMove, [in,out] long* lpDistanceToMoveHigh, [in] long dwMoveMethod);
+
+        [entry("CreateDirectoryW")]
+        long __stdcall CreateDirectoryW([in,out] LPWSTR lpPathName, [in] long lpSecurityAttributes);
+
+        [entry("RemoveDirectoryW")]
+        long __stdcall RemoveDirectoryW([in,out] LPWSTR lpPathName);
+
+        [entry("DeleteFileW")]
+        long __stdcall DeleteFileW([in,out] LPWSTR lpFileName);
+
+        [entry("MoveFileExW")]
+        long __stdcall MoveFileExW([in,out] LPWSTR lpExistingFileName, [in,out] LPWSTR lpNewFileName, [in] long dwFlags);
+
+        [entry("SetEndOfFile")]
+        long __stdcall SetEndOfFile([in] long hFile);
+
+        [entry("SetFileAttributesW")]
+        long __stdcall SetFileAttributesW([in,out] LPWSTR lpFileName, [in] long dwFileAttributes);
+
+        [entry("GetDiskFreeSpaceW")]
+        long __stdcall GetDiskFreeSpaceW([in,out] LPWSTR lpRootPathName, [in,out] long* lpSectorsPerCluster, [in,out] long* lpBytesPerSector, [in,out] long* lpNumberOfFreeClusters, [in,out] long* lpTotalNumberOfClusters);
+
+        [entry("GetModuleFileNameW")]
+        long __stdcall GetModuleFileNameW([in] long hModule, [in,out] LPWSTR lpFilename, [in] long nSize);
+
+        [entry("GetTempPathW")]
+        long __stdcall GetTempPathW([in] long nBufferLength, [in,out] LPWSTR lpBuffer);
+
+        [entry("GetEnvironmentVariableW")]
+        long __stdcall GetEnvironmentVariableW([in,out] LPWSTR lpName, [in,out] LPWSTR lpBuffer, [in] long nSize);
+
+        [entry("GetCommandLineW")]
+        long __stdcall GetCommandLineW();
+
+        [entry("GetComputerNameW")]
+        long __stdcall GetComputerNameW([in,out] LPWSTR lpBuffer, [in,out] long* nSize);
+
+        [entry("lstrlenW")]
+        long __stdcall lstrlenW([in,out] LPWSTR lpString);
+
+        [entry("MultiByteToWideChar")]
+        long __stdcall MultiByteToWideChar([in] long CodePage, [in] long dwFlags, [in] long lpMultiByteStr, [in] long cbMultiByte, [in,out] LPWSTR lpWideCharStr, [in] long cchWideChar);
+
+        [entry("GetModuleHandleW")]
+        long __stdcall GetModuleHandleW([in] long lpModuleName);
+    };
+
+    [ dllname("shell32.dll") ]
+    module RdpShell32
+    {
+        [entry("SHBrowseForFolderW")]
+        long __stdcall SHBrowseForFolderW([in,out] void* lpbi);
+
+        [entry("SHGetPathFromIDListW")]
+        long __stdcall SHGetPathFromIDListW([in] long pidl, [in,out] LPWSTR pszPath);
+    };
+
+    [ dllname("ole32.dll") ]
+    module RdpOle32
+    {
+        [entry("CoTaskMemFree")]
+        void __stdcall CoTaskMemFree([in] long pv);
+
+        [entry("OleInitialize")]
+        long __stdcall OleInitialize([in] long pvReserved);
+
+        [entry("OleUninitialize")]
+        void __stdcall OleUninitialize();
+
+        [entry("OleSetClipboard")]
+        long __stdcall OleSetClipboard([in] long pDataObj);
+
+        [entry("OleIsCurrentClipboard")]
+        long __stdcall OleIsCurrentClipboard([in] long pDataObj);
+    };
+
+    [ dllname("user32.dll") ]
+    module RdpUser32
+    {
+        [entry("GetWindowLongW")]
+        long __stdcall GetWindowLong([in] long hWnd, [in] long nIndex);
+
+        [entry("SetWindowLongW")]
+        long __stdcall SetWindowLong([in] long hWnd, [in] long nIndex, [in] long dwNewLong);
+
+        [entry("CallWindowProcW")]
+        long __stdcall CallWindowProc([in] long lpPrevWndFunc, [in] long hWnd, [in] long Msg, [in] long wParam, [in] long lParam);
+
+        [entry("SetWindowPos")]
+        long __stdcall SetWindowPos([in] long hWnd, [in] long hWndInsertAfter, [in] long x, [in] long y, [in] long cx, [in] long cy, [in] long flags);
+
+        [entry("GetWindowRect")]
+        long __stdcall GetWindowRect([in] long hWnd, [in,out] void* lpRect);
+
+        [entry("GetClientRect")]
+        long __stdcall GetClientRect([in] long hWnd, [in,out] void* lpRect);
+
+        [entry("GetDC")]
+        long __stdcall GetDC([in] long hWnd);
+
+        [entry("ReleaseDC")]
+        long __stdcall ReleaseDC([in] long hWnd, [in] long hDC);
+
+        [entry("SetCapture")]
+        long __stdcall SetCapture([in] long hWnd);
+
+        [entry("ReleaseCapture")]
+        long __stdcall ReleaseCapture();
+
+        [entry("GetSystemMetrics")]
+        long __stdcall GetSystemMetrics([in] long nIndex);
+
+        [entry("InvalidateRect")]
+        long __stdcall InvalidateRect([in] long hWnd, [in,out] void* lpRect, [in] long bErase);
+
+        [entry("UpdateWindow")]
+        long __stdcall UpdateWindow([in] long hWnd);
+
+        [entry("GetMenu")]
+        long __stdcall GetMenu([in] long hWnd);
+
+        [entry("SetMenu")]
+        long __stdcall SetMenu([in] long hWnd, [in] long hMenu);
+
+        [entry("DrawMenuBar")]
+        long __stdcall DrawMenuBar([in] long hWnd);
+
+        [entry("MonitorFromWindow")]
+        long __stdcall MonitorFromWindow([in] long hWnd, [in] long dwFlags);
+
+        [entry("GetMonitorInfoW")]
+        long __stdcall GetMonitorInfo([in] long hMonitor, [in,out] void* lpmi);
+
+        [entry("MapVirtualKeyW")]
+        long __stdcall MapVirtualKey([in] long wCode, [in] long wMapType);
+
+        [entry("SetCursor")]
+        long __stdcall SetCursor([in] long hCursor);
+
+        [entry("LoadCursorW")]
+        long __stdcall LoadCursor([in] long hInstance, [in] long cursorName);
+
+        [entry("PrintWindow")]
+        long __stdcall PrintWindow([in] long hWnd, [in] long hdcBlt, [in] long nFlags);
+
+        [entry("FillRect")]
+        long __stdcall FillRect([in] long hdc, [in,out] void* lpRect, [in] long hbr);
+
+        [entry("CreateIconIndirect")]
+        long __stdcall CreateIconIndirect([in,out] void* piconinfo);
+
+        [entry("DestroyIcon")]
+        long __stdcall DestroyIcon([in] long hIcon);
+
+        [entry("DrawIconEx")]
+        long __stdcall DrawIconEx([in] long hdc, [in] long xLeft, [in] long yTop, [in] long hIcon, [in] long cxWidth, [in] long cyWidth, [in] long istepIfAniCur, [in] long hbrFlickerFreeDraw, [in] long diFlags);
+
+        [entry("OpenClipboard")]
+        long __stdcall OpenClipboard([in] long hWnd);
+
+        [entry("CloseClipboard")]
+        long __stdcall CloseClipboard();
+
+        [entry("EmptyClipboard")]
+        long __stdcall EmptyClipboard();
+
+        [entry("SetClipboardData")]
+        long __stdcall SetClipboardData([in] long wFormat, [in] long hMem);
+
+        [entry("GetClipboardData")]
+        long __stdcall GetClipboardData([in] long wFormat);
+
+        [entry("IsClipboardFormatAvailable")]
+        long __stdcall IsClipboardFormatAvailable([in] long wFormat);
+
+        [entry("RegisterClipboardFormatW")]
+        long __stdcall RegisterClipboardFormatW([in] long lpszFormat);
+
+        [entry("GetClipboardSequenceNumber")]
+        long __stdcall GetClipboardSequenceNumber();
+
+        [entry("GetForegroundWindow")]
+        long __stdcall GetForegroundWindow();
+
+        [entry("SetWindowsHookExW")]
+        long __stdcall SetWindowsHookEx([in] long idHook, [in] long lpfn, [in] long hMod, [in] long dwThreadId);
+
+        [entry("UnhookWindowsHookEx")]
+        long __stdcall UnhookWindowsHookEx([in] long hhk);
+
+        [entry("CallNextHookEx")]
+        long __stdcall CallNextHookEx([in] long hhk, [in] long nCode, [in] long wParam, [in] long lParam);
+    };
+
+    [ dllname("gdi32.dll") ]
+    module RdpGdi32
+    {
+        [entry("StretchDIBits")]
+        long __stdcall StretchDIBits([in] long hdc, [in] long xDest, [in] long yDest, [in] long dxDest, [in] long dyDest, [in] long xSrc, [in] long ySrc, [in] long dxSrc, [in] long dySrc, [in,out] void* lpBits, [in,out] void* lpBitsInfo, [in] long wUsage, [in] long dwRop);
+
+        [entry("SetStretchBltMode")]
+        long __stdcall SetStretchBltMode([in] long hdc, [in] long mode);
+
+        [entry("StretchBlt")]
+        long __stdcall StretchBlt([in] long hdcDest, [in] long xDest, [in] long yDest, [in] long wDest, [in] long hDest, [in] long hdcSrc, [in] long xSrc, [in] long ySrc, [in] long wSrc, [in] long hSrc, [in] long dwRop);
+
+        [entry("BitBlt")]
+        long __stdcall BitBlt([in] long hdcDest, [in] long xDest, [in] long yDest, [in] long wDest, [in] long hDest, [in] long hdcSrc, [in] long xSrc, [in] long ySrc, [in] long dwRop);
+
+        [entry("CreateCompatibleDC")]
+        long __stdcall CreateCompatibleDC([in] long hdc);
+
+        [entry("CreateCompatibleBitmap")]
+        long __stdcall CreateCompatibleBitmap([in] long hdc, [in] long nWidth, [in] long nHeight);
+
+        [entry("CreateDIBSection")]
+        long __stdcall CreateDIBSection([in] long hdc, [in,out] void* pbmi, [in] long usage, [in,out] long* ppvBits, [in] long hSection, [in] long offset);
+
+        [entry("SelectObject")]
+        long __stdcall SelectObject([in] long hdc, [in] long hObject);
+
+        [entry("DeleteObject")]
+        long __stdcall DeleteObject([in] long hObject);
+
+        [entry("DeleteDC")]
+        long __stdcall DeleteDC([in] long hdc);
+
+        [entry("CreateSolidBrush")]
+        long __stdcall CreateSolidBrush([in] long crColor);
+
+        [entry("GetDIBits")]
+        long __stdcall GetDIBits([in] long hdc, [in] long hbm, [in] long start, [in] long cLines, [in] long lpvBits, [in,out] void* lpbi, [in] long usage);
+
+        [entry("CreateBitmap")]
+        long __stdcall CreateBitmap([in] long width, [in] long height, [in] long planes, [in] long bitsPerPixel, [in,out] void* bits);
+    };
+
+    [ dllname("advapi32.dll") ]
+    module RdpAdvapi32
+    {
+        [entry("CryptAcquireContextW")]
+        long __stdcall CryptAcquireContext([in,out] long* phProv, [in,out] LPWSTR pszContainer, [in,out] LPWSTR pszProvider, [in] long dwProvType, [in] long dwFlags);
+
+        [entry("CryptReleaseContext")]
+        long __stdcall CryptReleaseContext([in] long hProv, [in] long dwFlags);
+
+        [entry("CryptCreateHash")]
+        long __stdcall CryptCreateHash([in] long hProv, [in] long Algid, [in] long hKey, [in] long dwFlags, [in,out] long* phHash);
+
+        [entry("CryptHashData")]
+        long __stdcall CryptHashData([in] long hHash, [in] long pbData, [in] long dwDataLen, [in] long dwFlags);
+
+        [entry("CryptGetHashParam")]
+        long __stdcall CryptGetHashParam([in] long hHash, [in] long dwParam, [in] long pbData, [in,out] long* pdwDataLen, [in] long dwFlags);
+
+        [entry("CryptDestroyHash")]
+        long __stdcall CryptDestroyHash([in] long hHash);
+
+        [entry("CryptGenRandom")]
+        long __stdcall CryptGenRandom([in] long hProv, [in] long dwLen, [in] long pbBuffer);
+
+        [entry("CryptImportKey")]
+        long __stdcall CryptImportKey([in] long hProv, [in] long pbData, [in] long dwDataLen, [in] long hPubKey, [in] long dwFlags, [in,out] long* phKey);
+
+        [entry("CryptEncrypt")]
+        long __stdcall CryptEncrypt([in] long hKey, [in] long hHash, [in] long finalBlock, [in] long dwFlags, [in] long pbData, [in,out] long* pdwDataLen, [in] long dwBufLen);
+
+        [entry("CryptDestroyKey")]
+        long __stdcall CryptDestroyKey([in] long hKey);
+    };
+
+    [ dllname("secur32.dll") ]
+    module RdpSecur32
+    {
+        [entry("AcquireCredentialsHandleW")]
+        long __stdcall AcquireCredentialsHandle([in,out] LPWSTR pszPrincipal, [in,out] LPWSTR pszPackage, [in] long fCredentialUse, [in] long pvLogonId, [in] long pAuthData, [in] long pGetKeyFn, [in] long pvGetKeyArgument, [in,out] void* phCredential, [in,out] void* ptsExpiry);
+
+        [entry("FreeCredentialsHandle")]
+        long __stdcall FreeCredentialsHandle([in,out] void* phCredential);
+
+        [entry("InitializeSecurityContextW")]
+        long __stdcall InitializeSecurityContext([in] long phCredential, [in] long phContext, [in,out] LPWSTR pszTargetName, [in] long fContextReq, [in] long Reserved1, [in] long TargetDataRep, [in] long pInput, [in] long Reserved2, [in] long phNewContext, [in,out] void* pOutput, [in,out] long* pfContextAttr, [in,out] void* ptsExpiry);
+
+        [entry("DeleteSecurityContext")]
+        long __stdcall DeleteSecurityContext([in] long phContext);
+
+        [entry("QueryContextAttributesW")]
+        long __stdcall QueryContextAttributes([in] long phContext, [in] long ulAttribute, [in,out] void* pBuffer);
+
+        [entry("FreeContextBuffer")]
+        long __stdcall FreeContextBuffer([in] long pvContextBuffer);
+
+        [entry("EncryptMessage")]
+        long __stdcall EncryptMessage([in] long phContext, [in] long fQOP, [in,out] void* pMessage, [in] long MessageSeqNo);
+
+        [entry("EncryptMessage")]
+        long __stdcall EncryptMessagePtr([in] long phContext, [in] long fQOP, [in] long pMessage, [in] long MessageSeqNo);
+
+        [entry("DecryptMessage")]
+        long __stdcall DecryptMessage([in] long phContext, [in,out] void* pMessage, [in] long MessageSeqNo, [in,out] long* pfQOP);
+
+        [entry("DecryptMessage")]
+        long __stdcall DecryptMessagePtr([in] long phContext, [in] long pMessage, [in] long MessageSeqNo, [in,out] long* pfQOP);
+    };
+
+    [ dllname("crypt32.dll") ]
+    module RdpCrypt32
+    {
+        [entry("CryptProtectData")]
+        long __stdcall CryptProtectData([in,out] void* pDataIn, [in,out] LPWSTR szDataDescr, [in,out] void* pOptionalEntropy, [in] long pvReserved, [in] long pPromptStruct, [in] long dwFlags, [in,out] void* pDataOut);
+
+        [entry("CryptUnprotectData")]
+        long __stdcall CryptUnprotectData([in,out] void* pDataIn, [in] long ppszDataDescr, [in,out] void* pOptionalEntropy, [in] long pvReserved, [in] long pPromptStruct, [in] long dwFlags, [in,out] void* pDataOut);
+
+        [entry("CertCreateCertificateContext")]
+        long __stdcall CertCreateCertificateContext([in] long dwCertEncodingType, [in] long pbCertEncoded, [in] long cbCertEncoded);
+
+        [entry("CertFreeCertificateContext")]
+        long __stdcall CertFreeCertificateContext([in] long pCertContext);
+
+        [entry("CertGetCertificateChain")]
+        long __stdcall CertGetCertificateChain([in] long hChainEngine, [in] long pCertContext, [in] long pTime, [in] long hAdditionalStore, [in] long pChainPara, [in] long dwFlags, [in] long pvReserved, [in,out] long* ppChainContext);
+
+        [entry("CertFreeCertificateChain")]
+        long __stdcall CertFreeCertificateChain([in] long pChainContext);
+
+        [entry("CertVerifyCertificateChainPolicy")]
+        long __stdcall CertVerifyCertificateChainPolicy([in] long pszPolicyOID, [in] long pChainContext, [in] long pPolicyPara, [in] long pPolicyStatus);
+    };
+
+    [ dllname("ws2_32.dll") ]
+    module RdpWs2_32
+    {
+        [entry("WSAStartup")]
+        long __stdcall WSAStartup([in] long wVersionRequested, [in,out] void* lpWSAData);
+
+        [entry("WSACleanup")]
+        long __stdcall WSACleanup();
+
+        [entry("WSAGetLastError")]
+        long __stdcall WSAGetLastError();
+
+        [entry("socket")]
+        long __stdcall socket([in] long af, [in] long s_type, [in] long protocol);
+
+        [entry("closesocket")]
+        long __stdcall closesocket([in] long s);
+
+        [entry("connect")]
+        long __stdcall connect([in] long s, [in,out] void* name, [in] long namelen);
+
+        [entry("send")]
+        long __stdcall send([in] long s, [in,out] void* buf, [in] long length, [in] long flags);
+
+        [entry("recv")]
+        long __stdcall recv([in] long s, [in,out] void* buf, [in] long length, [in] long flags);
+
+        [entry("select")]
+        long __stdcall ws_select([in] long nfds, [in,out] void* lpReadfds, [in,out] void* lpWritefds, [in,out] void* lpExceptfds, [in,out] void* lpTimeval);
+
+        [entry("inet_addr")]
+        long __stdcall inet_addr([in] LPSTR cp);
+
+        [entry("ioctlsocket")]
+        long __stdcall ioctlsocket([in] long s, [in] long cmd, [in,out] long* argp);
+
+        [entry("getsockopt")]
+        long __stdcall getsockopt([in] long s, [in] long level, [in] long optname, [in,out] long* optval, [in,out] long* optlen);
+
+        [entry("setsockopt")]
+        long __stdcall setsockopt([in] long s, [in] long level, [in] long optname, [in,out] long* optval, [in] long optlen);
+
+        [entry("WSAIoctl")]
+        long __stdcall WSAIoctl([in] long s, [in] long dwIoControlCode, [in] long lpvInBuffer, [in] long cbInBuffer, [in] long lpvOutBuffer, [in] long cbOutBuffer, [in,out] long* lpcbBytesReturned, [in] long lpOverlapped, [in] long lpCompletionRoutine);
+
+        [entry("gethostbyname")]
+        long __stdcall gethostbyname([in] LPSTR name);
+    };
+
+    [ dllname("winmm.dll") ]
+    module RdpWinmm
+    {
+        [entry("waveOutOpen")]
+        long __stdcall waveOutOpen([in,out] long* phwo, [in] long uDeviceID, [in,out] void* pwfx, [in] long dwCallback, [in] long dwInstance, [in] long fdwOpen);
+
+        [entry("waveOutPrepareHeader")]
+        long __stdcall waveOutPrepareHeader([in] long hwo, [in,out] void* pwh, [in] long cbwh);
+
+        [entry("waveOutWrite")]
+        long __stdcall waveOutWrite([in] long hwo, [in,out] void* pwh, [in] long cbwh);
+
+        [entry("waveOutUnprepareHeader")]
+        long __stdcall waveOutUnprepareHeader([in] long hwo, [in,out] void* pwh, [in] long cbwh);
+
+        [entry("waveOutSetVolume")]
+        long __stdcall waveOutSetVolume([in] long hwo, [in] long dwVolume);
+
+        [entry("waveOutReset")]
+        long __stdcall waveOutReset([in] long hwo);
+
+        [entry("waveOutClose")]
+        long __stdcall waveOutClose([in] long hwo);
+    };
+
+    [ dllname("comdlg32.dll") ]
+    module RdpComdlg32
+    {
+        [entry("GetOpenFileNameW")]
+        long __stdcall GetOpenFileNameW([in,out] void* p);
+
+        [entry("GetSaveFileNameW")]
+        long __stdcall GetSaveFileNameW([in,out] void* p);
+    };
+};
