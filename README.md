@@ -4,6 +4,7 @@ A full-featured Remote Desktop Protocol (RDP) client written entirely in **Visua
 
 No ActiveX controls. No OCX components. No `mstsc`, no `mstscax`, and no external RDP library. Every protocol layer — from X.224 and TLS/CredSSP through MCS, bitmap decoding, clipboard redirection, audio playback, shared folders, and auto-reconnect — is implemented in VB6 and talks to Windows through native Win32 APIs.
 <br/>
+
 ![Screenshot](screenshot.png)
 
 ## Features
